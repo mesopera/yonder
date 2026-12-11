@@ -1,0 +1,6 @@
+{
+  "name": "yonder-design-tools",
+  "private": true,
+  "description": "Renders the design prototype to PNG screenshots with headless Chromium.",
+  "dependencies": { "playwright": "^1" }
+}

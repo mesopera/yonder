@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yonder compass prototype</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Heming';src:url('/_blob/5d43eac0edfccb2369b7b7fd2c5bc65f') format('truetype');font-weight:300 700;font-style:normal;font-display:block}
+@font-face{font-family:'Comic CAT';src:url('/_blob/15ad1fbdef8807bb3666fe3ec3b93d08') format('opentype');font-weight:400;font-style:normal;font-display:block}
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; border-radius: 40px; background: {{groundBg}}; color: {{ink}}; font-family: 'Heming', ui-monospace, monospace; user-select: none; -webkit-user-select: none">
+
+  <div onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerCancel="{{up}}" style="position: absolute; inset: 0; touch-action: none; cursor: {{cursor}}; transform: scale({{mainScale}}); opacity: {{mainOpacity}}; transform-origin: 50% 44%">
+
+    <div style="position: absolute; left: 33px; top: 206px; width: 324px; height: 324px; transform: scale({{dialScale}})">
+      <div style="position: absolute; inset: 0; border-radius: 50%; background: {{bezelBg}}; box-shadow: {{bezelShadow}}"></div>
+      <div style="position: absolute; left: 18px; top: 18px; width: 288px; height: 288px; border-radius: 50%; background: radial-gradient(circle at 50% 50%, #0A0808 0%, #151111 100%); box-shadow: {{grooveShadow}}"></div>
+      <svg width="324" height="324" viewBox="-162 -162 324 324" aria-hidden="true" style="position: absolute; left: 0; top: 0; overflow: visible; filter: blur(0.8px); opacity: 1">
+        <circle r="140" fill="none" stroke="#F4EFE6" stroke-width="3" opacity="{{breath}}"></circle>
+        <circle r="140" fill="none" stroke="#FFF1C8" stroke-width="3" stroke-linecap="round" transform="rotate(-90)" opacity="{{dashOpacity}}" style="stroke-dasharray: {{dash}}"></circle>
+        <circle r="140" fill="none" stroke="#FFF1C8" stroke-width="3" stroke-linecap="round" transform="scale(-1 1) rotate(-90)" opacity="{{dashOpacity}}" style="stroke-dasharray: {{dash}}"></circle>
+      </svg>
+      <div style="position: absolute; left: 26px; top: 26px; width: 272px; height: 272px; border-radius: 50%; background: {{faceBg}}; box-shadow: {{faceShadow}}"></div>
+      <div style="position: absolute; left: 159px; top: 3px; width: 6px; height: 12px; border-radius: 3px; background: {{indexBg}}; box-shadow: {{indexShadow}}"></div>
+      <svg width="324" height="324" viewBox="-162 -162 324 324" aria-hidden="true" style="position: absolute; left: 0; top: 0; overflow: visible; filter: blur(4px); opacity: 0.85; mix-blend-mode: screen">
+        <circle r="140" fill="none" stroke="#E8E3D8" stroke-width="7" opacity="{{breath}}"></circle>
+        <circle r="140" fill="none" stroke="#F1D98A" stroke-width="7" stroke-linecap="round" transform="rotate(-90)" opacity="{{dashOpacity}}" style="stroke-dasharray: {{dash}}"></circle>
+        <circle r="140" fill="none" stroke="#F1D98A" stroke-width="7" stroke-linecap="round" transform="scale(-1 1) rotate(-90)" opacity="{{dashOpacity}}" style="stroke-dasharray: {{dash}}"></circle>
+      </svg>
+      <svg width="324" height="324" viewBox="-162 -162 324 324" aria-hidden="true" style="position: absolute; left: 0; top: 0; overflow: visible; filter: blur(14px); opacity: 0.7; mix-blend-mode: screen">
+        <circle r="140" fill="none" stroke="#E8E3D8" stroke-width="20" opacity="{{breath}}"></circle>
+        <circle r="140" fill="none" stroke="#D4AF37" stroke-width="20" stroke-linecap="round" transform="rotate(-90)" opacity="{{dashOpacity}}" style="stroke-dasharray: {{dash}}"></circle>
+        <circle r="140" fill="none" stroke="#D4AF37" stroke-width="20" stroke-linecap="round" transform="scale(-1 1) rotate(-90)" opacity="{{dashOpacity}}" style="stroke-dasharray: {{dash}}"></circle>
+      </svg>
+    </div>
+
+    <div style="position: absolute; left: 25px; top: 198px; width: 340px; height: 340px; pointer-events: none">
+      <div style="position: absolute; inset: 0; transform: translate(9px, 17px); filter: blur(9px); opacity: {{shadowOpacity}}">
+        <div style="position: absolute; inset: 0; transform: rotate({{deg}}deg); clip-path: {{clipOuter}}; background: {{shadowColor}}"></div>
+      </div>
+      <div style="position: absolute; inset: 0; transform: translate(6px, 11px); filter: blur(5px); opacity: {{causticOpacity}}">
+        <div style="position: absolute; inset: 0; transform: rotate({{deg}}deg); clip-path: {{clipCore}}; background: {{causticColor}}"></div>
+      </div>
+      <div style="position: absolute; inset: 0; transform: translate(4px, 8px); opacity: {{wallOpacity}}">
+        <div style="position: absolute; inset: 0; transform: rotate({{deg}}deg); clip-path: {{clipOuter}}; background: {{wallBg}}"></div>
+      </div>
+      <div style="position: absolute; inset: 0; transform: translate(2px, 4px); opacity: {{wallOpacity}}">
+        <div style="position: absolute; inset: 0; transform: rotate({{deg}}deg); clip-path: {{clipOuter}}; background: {{wallBg2}}"></div>
+      </div>
+      <div style="position: absolute; inset: 0; transform: rotate({{deg}}deg); clip-path: {{clipOuter}}; -webkit-backdrop-filter: {{backdrop}}; backdrop-filter: {{backdrop}}; background: {{glassBg}}"></div>
+      <div style="position: absolute; inset: 0; transform: rotate({{deg}}deg); clip-path: {{clipOuter}}">
+        <div style="position: absolute; inset: 0; background: {{glowBg}}; opacity: {{glowOpacity}}"></div>
+        <div style="position: absolute; inset: 0; clip-path: {{clipIn}}; background: {{sheenBg}}"></div>
+        <div style="position: absolute; inset: 0; clip-path: {{clipBandInner}}; background: {{innerRimBg}}"></div>
+        <div style="position: absolute; inset: 0; clip-path: {{clipBandLine}}; background: {{lineBg}}"></div>
+        <div style="position: absolute; inset: 0; clip-path: {{clipBandOuter}}; background: {{rimBg}}"></div>
+        <div style="position: absolute; inset: 0; background: {{glintBg}}"></div>
+        <div style="position: absolute; inset: 0; background: {{coreGlowBg}}; opacity: {{coreGlowOp}}"></div>
+      </div>
+      <div style="position: absolute; inset: 0; transform: rotate({{deg}}deg); mix-blend-mode: screen; opacity: {{bloomOp}}">
+        <div style="position: absolute; left: 110px; top: 118px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(255,236,170,0.9) 0%, rgba(212,175,55,0.5) 45%, rgba(212,175,55,0) 72%); filter: blur(14px)"></div>
+      </div>
+    </div>
+    <div style="position: absolute; left: 188px; top: 361px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #FFF6D6 0%, #E9CC72 32%, #B8902F 66%, #6B5016 100%); box-shadow: 0 2px 3px rgba(0,0,0,0.5), inset 0 -1px 1px rgba(0,0,0,0.35); opacity: 0; display: none"></div>
+
+    <div style="position: absolute; left: 24px; right: 24px; top: 576px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+      <div style="font-family: {{dFam}}; font-weight: {{dW1}}; font-size: {{dS1}}px; letter-spacing: {{dT1}}; line-height: 1.1; opacity: {{l1Op}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%">{{line1}}</div>
+      <div style="font-size: 12px; letter-spacing: 0.14em; padding-left: 0.14em; line-height: 1; color: {{muted}}; white-space: nowrap">{{line2}}<sc-if value="{{hasSep}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: currentColor; vertical-align: middle; margin: 0 0.7em 0 0.55em; position: relative; top: -1px"></span>{{line2b}}</sc-if></div>
+    </div>
+  </div>
+
+  <div style="position: absolute; left: {{sx}}px; top: {{sy}}px; width: {{sw}}px; height: {{sh}}px; border-radius: {{sr}}px; overflow: hidden; z-index: 2; box-shadow: {{sheetEdge}}">
+    <div style="position: absolute; left: {{cx}}px; top: {{cy}}px; width: 390px; height: 844px; background: {{groundBg}}; opacity: {{fillOpacity}}"></div>
+    <button aria-label="Choose what to point at" onClick="{{open}}" style="position: absolute; left: 0; top: 0; width: 48px; height: 48px; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; opacity: {{glyphOpacity}}; pointer-events: {{btnPE}}; display: flex; align-items: center; justify-content: center">
+      <svg width="48" height="48" viewBox="-24 -24 48 48" aria-hidden="true"><path d="M -9 4.5 L 0 -4.5 L 9 4.5" fill="none" stroke="#E8E3D8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.62"></path></svg>
+    </button>
+
+    <div style="position: absolute; left: {{cx}}px; top: {{cy}}px; width: 390px; height: 844px; box-sizing: border-box; padding: 20px 24px 36px; display: flex; flex-direction: column; background: {{groundBg}}; color: {{ink}}; opacity: {{contentOpacity}}; transform: translateY({{contentShift}}px); pointer-events: {{contentPE}}">
+      <div style="display: flex; align-items: center; justify-content: space-between; height: 48px">
+        <div style="font-family: {{dFam}}; font-size: {{dSY}}px; letter-spacing: {{dTY}}; color: {{muted}}">YONDER</div>
+        <button aria-label="Close" onClick="{{close}}" style="width: 48px; height: 48px; margin-right: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+          <svg width="48" height="48" viewBox="-24 -24 48 48" aria-hidden="true"><path d="M -9 -4.5 L 0 4.5 L 9 -4.5" fill="none" stroke="#E8E3D8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity="0.62"></path></svg>
+        </button>
+      </div>
+
+      <h1 style="margin: 32px 0 0; font-family: {{dFam}}; font-weight: {{dWT}}; font-size: 64px; letter-spacing: {{dTT}}; line-height: 0.95">Point to</h1>
+
+      <button onClick="{{pickPole}}" style="margin-top: 36px; width: 100%; padding: 18px 20px; border: 0; border-radius: 20px; background: {{plateBg}}; box-shadow: {{plateShadow}}; color: {{ink}}; display: flex; align-items: center; justify-content: space-between; text-align: left; cursor: pointer; font-family: inherit">
+        <span style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-family: {{dFam}}; font-weight: {{dWP}}; font-size: {{dSP}}px; letter-spacing: {{dTP}}; line-height: 1.1">North Pole</span>
+          <span style="font-size: 11px; letter-spacing: 0.16em; color: {{muted}}">TRUE NORTH<span aria-hidden="true" style="display: inline-block; width: 3px; height: 3px; border-radius: 50%; background: currentColor; vertical-align: middle; margin: 0 0.7em 0 0.55em; position: relative; top: -1px"></span>90<span aria-hidden="true" style="display: inline-block; width: 3px; height: 3px; border: 1.2px solid currentColor; border-radius: 50%; vertical-align: top; margin: 0 0.15em 0 0.05em"></span>N 0<span aria-hidden="true" style="display: inline-block; width: 3px; height: 3px; border: 1.2px solid currentColor; border-radius: 50%; vertical-align: top; margin: 0 0.15em 0 0.05em"></span></span>
+        </span>
+        <span style="display: flex; align-items: center; font-size: 11px; letter-spacing: 0.16em; color: {{muted}}">
+          <sc-if value="{{poleActive}}" hint-placeholder-val="{{ true }}"><span style="width: 12px; height: 12px; border-radius: 6px; background: radial-gradient(circle at 35% 30%, #FFF6D6 0%, #E9CC72 35%, #B8902F 70%, #6B5016 100%); box-shadow: 0 0 10px rgba(241,217,138,0.7), 0 1px 2px rgba(0,0,0,0.4)"></span></sc-if>
+          <sc-if value="{{poleIdle}}" hint-placeholder-val="{{ false }}"><span>RESET</span></sc-if>
+        </span>
+      </button>
+
+      <div style="margin-top: 32px; display: flex; align-items: flex-end; gap: 10px">
+        <label style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+          <span style="font-size: 11px; letter-spacing: 0.16em; color: {{muted}}">NEAREST</span>
+          <span style="position: relative; display: block; height: 56px; border-radius: 18px; background: {{wellBg}}; box-shadow: {{wellShadow}}">
+            <sc-if value="{{showPh}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="position: absolute; left: 18px; top: 0; line-height: 56px; font-size: 19px; font-weight: 300; color: {{ph}}; white-space: nowrap; pointer-events: none">ice cream, a pharmacy</span></sc-if>
+            <input value="{{query}}" onChange="{{onQuery}}" onKeyDown="{{onKey}}" autocomplete="off" spellcheck="false" style="position: absolute; left: 18px; right: 12px; top: 0; height: 56px; box-sizing: border-box; border: 0; outline: none; background: transparent; color: {{ink}}; caret-color: {{caret}}; font-family: 'Heming', ui-monospace, monospace; font-size: 19px; font-weight: 400; padding: 0; margin: 0">
+          </span>
+        </label>
+        <button aria-label="Point to it" onClick="{{submit}}" style="flex: none; width: 56px; height: 56px; border-radius: 28px; border: 0; background: {{knobBg}}; box-shadow: {{knobSmall}}; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0">
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 9 H16 M10.5 3.5 L16 9 L10.5 14.5" stroke="{{glyphFill}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></svg>
+        </button>
+      </div>
+
+      <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 12px">
+        <div style="font-size: 11px; letter-spacing: 0.16em; color: {{muted}}">RECENT</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{recentItems}}" as="r" hint-placeholder-count="3">
+            <button onClick="{{r.pick}}" style="height: 44px; padding: 0 16px; border-radius: 22px; border: 0; background: {{r.bg}}; box-shadow: {{r.shadow}}; color: {{r.ink}}; font-family: 'Heming', ui-monospace, monospace; font-size: 14px; cursor: pointer">{{r.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 12px">
+        <div style="font-size: 11px; letter-spacing: 0.16em; color: {{muted}}">PRESETS</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <sc-for list="{{presetItems}}" as="p" hint-placeholder-count="3">
+            <button onClick="{{p.pick}}" style="height: 56px; padding: 0 18px; border-radius: 28px; border: 0; background: {{p.bg}}; box-shadow: {{p.shadow}}; color: {{p.ink}}; font-family: {{dFam}}; font-weight: {{dWP}}; font-size: {{dSB}}px; letter-spacing: {{dTB}}; cursor: pointer">{{p.label}}</button>
+          </sc-for>
+        </div>
+      </div>
+
+      <div style="flex: 1"></div>
+      <p style="margin: 0; font-size: 12px; line-height: 1.6; color: {{muted}}">Share any place from Google Maps to Yonder and the arrow points to it.<br>Nearby places <span aria-label="copyright" style="display: inline-block; width: 1.05em; height: 1.05em; box-sizing: border-box; border: 1px solid currentColor; border-radius: 50%; font-size: 0.85em; line-height: 0.95em; text-align: center; vertical-align: -0.12em; margin-right: 0.15em">c</span> OpenStreetMap contributors.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"scenario":{"editor":"enum","options":["Live","Pointing","Aligned","Searching","Arrived"],"default":"Live","section":"Prototype"},"font":{"editor":"enum","options":["Heming","Comic CAT"],"default":"Heming","section":"Design"},"stiffness":{"editor":"range","min":40,"max":600,"step":5,"default":170,"section":"Motion"},"damping":{"editor":"range","min":0.3,"max":1.2,"step":0.01,"default":0.7,"section":"Motion"},"smoothing":{"editor":"range","min":0.1,"max":3,"step":0.05,"default":0.9,"unit":"Hz","section":"Motion"},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  params() {
+    const p = this.props || {};
+    return {
+      scenario: p.scenario ?? 'Live',
+      palette: p.palette ?? 'Bordeaux',
+      arrow: p.arrow ?? 'Classic',
+      k: Number(p.stiffness ?? 170),
+      z: Number(p.damping ?? 0.7),
+      cut: Number(p.smoothing ?? 0.9)
+    };
+  }
+
+  pal(name) {
+    const brush = 'repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.045) 0 1px, rgba(0,0,0,0.06) 1px 2px)';
+    if (name === 'Porcelain') return {
+      ground: '#E8E3D8', groundBg: 'radial-gradient(130% 80% at 50% 36%, #F7F4EE 0%, #E8E3D8 50%, #D6CFC0 100%)',
+      ink: '#1A1A1A', muted: '#5F5A52', ph: '#7A746A', caret: '#25070A',
+      bezel: (s) => 'linear-gradient(160deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0) 40%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.35) 100%), ' + brush + ', conic-gradient(from ' + s + 'deg, #1A1A1A, #6A6966 8%, #2A2A2A 16%, #0E0E0E 28%, #9A9893 43%, #333333 52%, #121212 64%, #7C7A75 79%, #232323 90%, #1A1A1A)',
+      bezelShadow: 'inset 0 2px 1px rgba(255,255,255,0.55), inset 0 -3px 3px rgba(0,0,0,0.6), 0 30px 50px -14px rgba(37,7,10,0.45), 0 10px 18px rgba(37,7,10,0.25)',
+      grooveShadow: 'inset 0 4px 7px rgba(0,0,0,0.9), inset 0 -2px 2px rgba(255,255,255,0.12), 0 -1px 1px rgba(0,0,0,0.6), 0 2px 1px rgba(255,255,255,0.35)',
+      face: (s) => 'radial-gradient(circle at 36% 26%, rgba(255,255,255,0.7) 0%, rgba(255,255,255,0) 55%), repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.18) 0 1px, rgba(120,110,90,0.05) 1px 2px), conic-gradient(from ' + s + 'deg, #E8E3D8, #F8F6F1 9%, #D3CCBD 22%, #EFEBE3 36%, #C9C1B0 50%, #F4F1EA 63%, #CFC8B8 77%, #EDE8DE 89%, #E8E3D8)',
+      faceShadow: 'inset 0 10px 18px rgba(37,7,10,0.28), inset 0 -2px 3px rgba(255,255,255,0.6), 0 0 0 1px rgba(0,0,0,0.35)',
+      indexBg: 'linear-gradient(180deg, #F6E3A1 0%, #D4AF37 55%, #8C6B1F 100%)',
+      glass: (a) => 'linear-gradient(' + a + 'deg, rgba(168,40,56,0.62) 18%, rgba(120,22,34,0.74) 45%, rgba(58,10,16,0.86) 70%, rgba(96,18,28,0.8) 88%)',
+      backdrop: 'blur(4px) saturate(1.4) brightness(1.05)',
+      shadowColor: 'rgb(90,14,24)', shadowOpacity: 0.4,
+      caustic: [205, 70, 80], causticBase: 0.26,
+      innerRim: (a) => 'linear-gradient(' + a + 'deg, rgba(255,150,150,0) 35%, rgba(255,160,160,0.38) 82%)',
+      knobBg: 'radial-gradient(circle at 35% 28%, rgba(255,255,255,0.45) 0, rgba(255,255,255,0) 45%), conic-gradient(from 20deg, #1A1A1A, #6A6966 10%, #2A2A2A 22%, #0E0E0E 36%, #8E8C87 52%, #2E2E2E 66%, #121212 80%, #6E6C68 92%, #1A1A1A)',
+      knobInset: 'inset 0 1px 1px rgba(255,255,255,0.6), inset 0 -2px 2px rgba(0,0,0,0.6)',
+      knobDrop: '0 10px 18px rgba(37,7,10,0.35), 0 2px 4px rgba(37,7,10,0.25)',
+      knobSmall: 'inset 0 1px 1px rgba(255,255,255,0.6), inset 0 -2px 2px rgba(0,0,0,0.6), 0 6px 12px rgba(37,7,10,0.3)',
+      glyphFill: '#E8E3D8', glyphStroke: 'rgba(255,255,255,0.35)',
+      plateBg: 'linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0.25))',
+      plateShadow: 'inset 0 1px 0 rgba(255,255,255,0.9), inset 0 -1px 0 rgba(37,7,10,0.08), 0 8px 18px rgba(37,7,10,0.12)',
+      wellBg: 'rgba(37,7,10,0.06)', wellShadow: 'inset 0 3px 6px rgba(37,7,10,0.22), inset 0 -1px 0 rgba(255,255,255,0.7)',
+      chipBg: 'linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.3))', chipShadow: 'inset 0 1px 0 #FFFFFF, 0 3px 8px rgba(37,7,10,0.12)',
+      presetBg: 'linear-gradient(180deg, #5A5956 0%, #1A1A1A 48%, #2E2E2E 100%)', presetShadow: 'inset 0 1px 0 rgba(255,255,255,0.35), inset 0 -2px 2px rgba(0,0,0,0.5), 0 6px 14px rgba(37,7,10,0.3)', presetInk: '#E8E3D8'
+    };
+    return {
+      ground: '#25070A', groundBg: 'radial-gradient(130% 80% at 50% 38%, #3B0D13 0%, #25070A 48%, #170406 100%)',
+      ink: '#E8E3D8', muted: '#A3958C', ph: '#7E6E68', caret: '#D4AF37',
+      bezel: (s) => 'linear-gradient(160deg, rgba(255,246,214,0.3) 0%, rgba(255,246,214,0) 38%, rgba(30,15,0,0) 62%, rgba(30,15,0,0.35) 100%), ' + brush + ', conic-gradient(from ' + s + 'deg, #8C6B1F, #F1D98A 8%, #B8902F 17%, #6B5016 29%, #D4AF37 41%, #F6E3A1 50%, #A57F26 60%, #5E4612 73%, #CDAA48 86%, #8C6B1F)',
+      bezelShadow: 'inset 0 2px 1px rgba(255,246,214,0.75), inset 0 -3px 3px rgba(40,22,0,0.65), 0 30px 50px -14px rgba(0,0,0,0.75), 0 10px 18px rgba(0,0,0,0.45)',
+      grooveShadow: 'inset 0 4px 7px rgba(0,0,0,0.9), inset 0 -2px 2px rgba(255,236,180,0.18), 0 -1px 1px rgba(60,35,0,0.6), 0 2px 1px rgba(255,240,200,0.45)',
+      face: (s) => 'radial-gradient(circle at 36% 26%, rgba(232,227,216,0.16) 0%, rgba(232,227,216,0) 52%), repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,0.022) 0 1px, rgba(0,0,0,0.04) 1px 2px), conic-gradient(from ' + s + 'deg, #1A1A1A, #2F2E2C 9%, #161616 22%, #383532 36%, #131313 50%, #2B2A28 63%, #111111 77%, #302F2C 89%, #1A1A1A)',
+      faceShadow: 'inset 0 10px 18px rgba(0,0,0,0.7), inset 0 -2px 3px rgba(255,255,255,0.07), 0 0 0 1px rgba(0,0,0,0.5)',
+      indexBg: 'linear-gradient(180deg, #FFFFFF 0%, #E8E3D8 50%, #B9B2A2 100%)',
+      glass: (a) => 'linear-gradient(' + a + 'deg, rgba(60,56,54,0.5) 6%, rgba(16,14,14,0.72) 36%, rgba(8,7,7,0.82) 64%, rgba(36,32,30,0.62) 96%)',
+      backdrop: 'blur(6px) brightness(0.6) saturate(1.2)',
+      shadowColor: 'rgb(0,0,0)', shadowOpacity: 0.65,
+      caustic: [232, 227, 216], causticBase: 0.14,
+      iris: true,
+      innerRim: (a) => 'linear-gradient(' + a + 'deg, rgba(255,255,255,0) 35%, rgba(255,255,255,0.22) 80%)',
+      knobBg: 'radial-gradient(circle at 35% 28%, rgba(255,246,214,0.6) 0, rgba(255,246,214,0) 45%), conic-gradient(from 20deg, #8C6B1F, #F1D98A 10%, #B8902F 22%, #6B5016 36%, #E3C566 52%, #A57F26 66%, #5E4612 80%, #CDAA48 92%, #8C6B1F)',
+      knobInset: 'inset 0 1px 1px rgba(255,246,214,0.8), inset 0 -2px 2px rgba(40,22,0,0.6)',
+      knobDrop: '0 10px 18px rgba(0,0,0,0.55), 0 2px 4px rgba(0,0,0,0.4)',
+      knobSmall: 'inset 0 1px 1px rgba(255,246,214,0.8), inset 0 -2px 2px rgba(40,22,0,0.6), 0 6px 12px rgba(0,0,0,0.45)',
+      glyphFill: '#25070A', glyphStroke: 'rgba(255,246,214,0.45)',
+      plateBg: 'linear-gradient(180deg, rgba(232,227,216,0.07), rgba(232,227,216,0.025))',
+      plateShadow: 'inset 0 1px 0 rgba(255,255,255,0.08), inset 0 -1px 0 rgba(0,0,0,0.4), 0 8px 18px rgba(0,0,0,0.35)',
+      wellBg: 'rgba(0,0,0,0.32)', wellShadow: 'inset 0 3px 6px rgba(0,0,0,0.6), inset 0 -1px 0 rgba(255,255,255,0.06), 0 1px 0 rgba(255,255,255,0.05)',
+      chipBg: 'linear-gradient(180deg, rgba(232,227,216,0.09), rgba(232,227,216,0.03))', chipShadow: 'inset 0 1px 0 rgba(255,255,255,0.1), 0 3px 8px rgba(0,0,0,0.35)',
+      presetBg: 'linear-gradient(180deg, #F6E3A1 0%, #D4AF37 45%, #A57F26 100%)', presetShadow: 'inset 0 1px 0 rgba(255,255,255,0.7), inset 0 -2px 2px rgba(60,35,0,0.45), 0 6px 14px rgba(0,0,0,0.45)', presetInk: '#25070A'
+    };
+  }
+
+  wrap(a) { return ((a + 180) % 360 + 360) % 360 - 180; }
+  clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+
+  places() {
+    return {
+      'ice cream': { name: 'Nimbus Gelato', B: 62, d0: 340 },
+      'metro': { name: 'Fernhill Station', B: 221, d0: 610 },
+      'sephora': { name: 'Sephora', B: 304, d0: 880 },
+      'coffee': { name: 'Small Batch Coffee', B: 150, d0: 260 },
+      'pharmacy': { name: 'Corner Pharmacy', B: 18, d0: 190 },
+      'bookstore': { name: 'Paper Lantern Books', B: 97, d0: 720 }
+    };
+  }
+
+  resolve(q) {
+    const key = String(q).trim().toLowerCase();
+    const hit = this.places()[key];
+    if (hit) return { kind: 'place', q: key === 'sephora' ? 'Sephora' : key, name: hit.name, B: hit.B, d0: hit.d0, d: hit.d0 };
+    let h = 7;
+    for (let i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) % 9973;
+    const d0 = 160 + (h % 9) * 85;
+    return { kind: 'place', q: key, name: key.charAt(0).toUpperCase() + key.slice(1), B: (h * 37) % 360, d0: d0, d: d0 };
+  }
+
+  pole() { return { kind: 'pole', q: 'north', name: 'North Pole', B: 0, d0: 7952000, d: 7952000 }; }
+
+  ensure() {
+    if (this.sim) return;
+    this.ui = { open: false, query: '', recents: ['coffee', 'pharmacy', 'bookstore'] };
+    this.arrowCache = {};
+    this.h = {
+      down: (e) => { this.drag = { x: e.clientX }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {} },
+      move: (e) => {
+        if (!this.drag) return;
+        const dx = e.clientX - this.drag.x;
+        this.drag.x = e.clientX;
+        const s = this.sim;
+        if (!s.manual) {
+          s.manual = true;
+          if (s.mode === 'fixed') { s.mode = 'live'; s.phase = s.searching ? 'search' : (s.arrived ? 'arrived' : 'seek'); s.phaseT = 0; }
+        }
+        s.H += dx * 0.45;
+      },
+      up: () => { this.drag = null; },
+      open: () => { this.ui.open = true; },
+      close: () => { this.ui.open = false; },
+      pickPole: () => { this.begin(this.pole()); this.ui.open = false; },
+      onQuery: (e) => { this.ui.query = e.target.value; this.forceUpdate(); },
+      onKey: (e) => { if (e.key === 'Enter') this.h.submit(); },
+      submit: () => { const q = this.ui.query.trim(); if (q) this.pick(q); }
+    };
+    this.resetSim();
+  }
+
+  pick(q) {
+    this.begin(this.resolve(q));
+    const key = q.trim().toLowerCase();
+    if (['ice cream', 'sephora', 'metro'].indexOf(key) < 0) {
+      this.ui.recents = [key].concat(this.ui.recents.filter((r) => r !== key)).slice(0, 3);
+    }
+    this.ui.query = '';
+    this.ui.open = false;
+  }
+
+  begin(target) {
+    const s = this.sim;
+    s.target = target; s.mode = 'live'; s.arrived = false; s.phaseT = 0; s.Hbase = s.H;
+    if (target.kind === 'pole') { s.phase = 'seek'; s.searching = false; s.e0 = this.wrap(target.B - s.H); }
+    else { s.phase = 'search'; s.searching = true; }
+  }
+
+  resetSim() {
+    const live = this.params().scenario === 'Live';
+    this.sim = {
+      t: 0, mode: live ? 'live' : 'fixed', phase: live ? 'search' : 'seek', phaseT: 0, manual: false, idx: 0,
+      H: 24, Hbase: 24, rawPrev: null, rawCont: 0, filt: { x: null, dx: 0 }, Hf: 24, e0: 0,
+      target: this.resolve('ice cream'), aligned: false, arrived: false, searching: live,
+      needle: { x: 0, v: 0 }, fill: { x: 0, v: 0 }, morph: { x: 0, v: 0 }, search: { x: live ? 1 : 0, v: 0 },
+      ring: { x: 0, v: 0 }, sheet: { x: this.ui && this.ui.open ? 1 : 0, v: 0 }
+    };
+    if (!live) {
+      for (let i = 0; i < 300; i++) this.step(1 / 60);
+      this.sim.ring.x = 0; this.sim.ring.v = 0;
+    }
+  }
+
+  nextTarget() {
+    const order = ['ice cream', 'metro', 'sephora'];
+    this.sim.idx = (this.sim.idx + 1) % order.length;
+    this.begin(this.resolve(order[this.sim.idx]));
+  }
+
+  fixedWorld() {
+    const s = this.sim, sc = this.params().scenario, B = s.target.B, t = s.t;
+    s.searching = sc === 'Searching';
+    s.arrived = sc === 'Arrived';
+    if (sc === 'Pointing') s.H = B - 38 + 2.5 * Math.sin(t * 0.8);
+    else if (sc === 'Aligned') s.H = B - 1 + 1.4 * Math.sin(t * 0.7);
+    else if (sc === 'Searching') s.H = 24 + 14 * Math.sin(t * 0.5);
+    else { s.target.d = 12; s.H = B + 10 * Math.sin(t * 0.4); }
+  }
+
+  liveWorld(dt) {
+    const s = this.sim;
+    if (s.phase === 'search') {
+      s.searching = true; s.arrived = false;
+      if (!s.manual) s.H = s.Hbase + 16 * Math.sin(s.phaseT * 0.55);
+      if (s.phaseT > 2.2) { s.phase = 'seek'; s.phaseT = 0; s.searching = false; s.e0 = this.wrap(s.target.B - s.H); }
+    } else if (s.phase === 'seek') {
+      s.searching = false; s.arrived = false;
+      if (!s.manual) {
+        const e = s.e0 * Math.exp(-s.phaseT / 2.4) * Math.cos(1.25 * s.phaseT) + 1.1 * Math.sin(0.9 * s.phaseT);
+        s.H = s.target.B - e;
+      }
+      if (s.target.kind === 'place') {
+        if (s.aligned) s.target.d = Math.max(0, s.target.d - (s.target.d0 / 8) * dt);
+        if (s.target.d < 20) { s.phase = 'arrived'; s.phaseT = 0; s.arrived = true; s.ring.v += 0.8; }
+      }
+    } else {
+      s.arrived = true; s.searching = false;
+      if (!s.manual) s.H = s.target.B + 6 * Math.sin(s.phaseT * 0.6);
+      if (s.phaseT > 4.5) this.nextTarget();
+    }
+  }
+
+  euro(x, dt, minCut, beta) {
+    const f = this.sim.filt;
+    if (f.x === null) { f.x = x; f.dx = 0; return x; }
+    const alpha = (fc) => { const tau = 1 / (2 * Math.PI * fc); return 1 / (1 + tau / dt); };
+    const dx = (x - f.x) / dt;
+    f.dx = f.dx + alpha(1.0) * (dx - f.dx);
+    const fc = minCut + beta * Math.abs(f.dx);
+    f.x = f.x + alpha(fc) * (x - f.x);
+    return f.x;
+  }
+
+  spr(o, target, k, zeta, h) {
+    const c = 2 * zeta * Math.sqrt(k);
+    o.v += (-k * (o.x - target) - c * o.v) * h;
+    o.x += o.v * h;
+  }
+
+  step(dt) {
+    const s = this.sim, P = this.params();
+    s.t += dt; s.phaseT += dt;
+    if (s.mode === 'fixed') this.fixedWorld(); else this.liveWorld(dt);
+
+    const raw = s.H + (Math.random() - 0.5) * 4.2 + 0.9 * Math.sin(s.t * 11.3);
+    if (s.rawPrev === null) { s.rawPrev = raw; s.rawCont = raw; }
+    else { s.rawCont += this.wrap(raw - s.rawPrev); s.rawPrev = raw; }
+    s.Hf = this.euro(s.rawCont, dt, Math.max(0.05, P.cut), 0.04);
+
+    const bearing = s.searching ? 0 : s.target.B;
+    const goal = s.needle.x + this.wrap(bearing - s.Hf - s.needle.x);
+    const err = Math.abs(this.wrap(s.target.B - s.Hf));
+    const was = s.aligned;
+    s.aligned = !s.searching && !s.arrived && (was ? err < 10 : err < 7);
+    if (s.aligned && !was) s.ring.v += 0.45;
+
+    const n = Math.max(1, Math.ceil(dt * 240)), h = dt / n;
+    for (let i = 0; i < n; i++) {
+      this.spr(s.needle, goal, P.k, P.z, h);
+      this.spr(s.fill, s.aligned ? 1 : 0, 220, 1, h);
+      this.spr(s.morph, s.arrived ? 1 : 0, 110, 0.9, h);
+      this.spr(s.search, s.searching ? 1 : 0, 60, 1, h);
+      this.spr(s.ring, 0, 900, 0.35, h);
+      this.spr(s.sheet, this.ui.open ? 1 : 0, 240, 0.92, h);
+    }
+  }
+
+  resample(poly, N) {
+    const segs = []; let total = 0;
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i], b = poly[(i + 1) % poly.length];
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (len > 1e-6) { segs.push({ a: a, b: b, len: len }); total += len; }
+    }
+    const out = []; let acc = 0;
+    for (let i = 0; i < segs.length; i++) {
+      const sg = segs[i], n = Math.max(1, Math.round(N * sg.len / total));
+      for (let k = 0; k < n; k++) {
+        const u = k / n;
+        out.push([sg.a[0] + (sg.b[0] - sg.a[0]) * u, sg.a[1] + (sg.b[1] - sg.a[1]) * u, (acc + sg.len * u) / total]);
+      }
+      acc += sg.len;
+    }
+    return out;
+  }
+
+  shape(d) {
+    const key = 'd' + d;
+    if (this.arrowCache[key]) return this.arrowCache[key];
+    const V0 = [[0, -118, 12], [84, 96, 16], [0, 46, 12], [-84, 96, 16]], n = V0.length;
+    const E = [];
+    for (let i = 0; i < n; i++) {
+      const a = V0[i], b = V0[(i + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      const ex = (b[0] - a[0]) / l, ey = (b[1] - a[1]) / l;
+      E.push({ px: a[0] - ey * d, py: a[1] + ex * d, ex: ex, ey: ey });
+    }
+    const V = [];
+    for (let i = 0; i < n; i++) {
+      const e1 = E[(i - 1 + n) % n], e2 = E[i];
+      const den = e1.ex * e2.ey - e1.ey * e2.ex;
+      const t = ((e2.px - e1.px) * e2.ey - (e2.py - e1.py) * e2.ex) / den;
+      const convex = den > 0, r = V0[i][2];
+      V.push([e1.px + e1.ex * t, e1.py + e1.ey * t, convex ? Math.max(1.5, r - d) : r + d]);
+    }
+    const dense = [];
+    for (let i = 0; i < n; i++) {
+      const p = V[(i - 1 + n) % n], c = V[i], q = V[(i + 1) % n];
+      const d1 = Math.hypot(p[0] - c[0], p[1] - c[1]), d2 = Math.hypot(q[0] - c[0], q[1] - c[1]);
+      const r1 = Math.min(c[2], d1 / 2), r2 = Math.min(c[2], d2 / 2);
+      const a = [c[0] + (p[0] - c[0]) / d1 * r1, c[1] + (p[1] - c[1]) / d1 * r1];
+      const b = [c[0] + (q[0] - c[0]) / d2 * r2, c[1] + (q[1] - c[1]) / d2 * r2];
+      for (let k = 0; k <= 6; k++) {
+        const t = k / 6, u = 1 - t;
+        dense.push([u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]);
+      }
+    }
+    const rot = dense.slice(3).concat(dense.slice(0, 3));
+    this.arrowCache[key] = this.resample(rot, 140);
+    return this.arrowCache[key];
+  }
+
+  inset(pts, d) {
+    const n = pts.length, out = [];
+    for (let i = 0; i < n; i++) {
+      const p = pts[(i - 1 + n) % n], c = pts[i], q = pts[(i + 1) % n];
+      let e1x = c[0] - p[0], e1y = c[1] - p[1]; const l1 = Math.hypot(e1x, e1y) || 1; e1x /= l1; e1y /= l1;
+      let e2x = q[0] - c[0], e2y = q[1] - c[1]; const l2 = Math.hypot(e2x, e2y) || 1; e2x /= l2; e2y /= l2;
+      const n1x = -e1y, n1y = e1x, n2x = -e2y, n2y = e2x;
+      let nx = n1x + n2x, ny = n1y + n2y; const ln = Math.hypot(nx, ny);
+      if (ln < 1e-6) { nx = n1x; ny = n1y; } else { nx /= ln; ny /= ln; }
+      const cos = nx * n1x + ny * n1y;
+      const m = d / Math.max(0.35, cos);
+      out.push([c[0] + nx * m, c[1] + ny * m]);
+    }
+    return out;
+  }
+
+  pstr(pts) {
+    let s = '';
+    for (let i = 0; i < pts.length; i++) s += (i ? 'L' : 'M') + (pts[i][0] + 170).toFixed(1) + ' ' + (pts[i][1] + 170).toFixed(1);
+    return s + 'Z';
+  }
+
+  morphed(d, m) {
+    const R = 30;
+    return this.shape(d).map((p) => {
+      const th = -Math.PI / 2 + 2 * Math.PI * p[2], r = R - d * 0.8;
+      return [p[0] + (r * Math.cos(th) - p[0]) * m, p[1] + (r * Math.sin(th) - p[1]) * m, p[2]];
+    });
+  }
+
+  glints(m, deg) {
+    const pts = this.morphed(1.4, m), n = pts.length, th = deg * Math.PI / 180;
+    const Lx = -Math.SQRT1_2, Ly = -Math.SQRT1_2;
+    const sc = pts.map((c, i) => {
+      const a = pts[(i - 2 + n) % n], b = pts[(i + 2) % n];
+      let ex = b[0] - a[0], ey = b[1] - a[1]; const l = Math.hypot(ex, ey) || 1; ex /= l; ey /= l;
+      const nx = ey, ny = -ex;
+      const sx = nx * Math.cos(th) - ny * Math.sin(th), sy = nx * Math.sin(th) + ny * Math.cos(th);
+      return sx * Lx + sy * Ly;
+    });
+    const out = [];
+    const runs = (sign, thr) => {
+      const on = sc.map((v) => sign * v > thr);
+      if (on.every(Boolean)) return;
+      let start = on.findIndex((v) => !v);
+      for (let k = 1; k <= n; k++) {
+        const i = (start + k) % n;
+        if (on[i] && !on[(i - 1 + n) % n]) {
+          let j = i, len = 0, best = -2;
+          while (on[j % n] && len < n) { best = Math.max(best, sign * sc[j % n]); j++; len++; }
+          const mid = pts[(i + Math.floor(len / 2)) % n];
+          const first = pts[i], last = pts[(i + len - 1) % n];
+          const span = Math.hypot(last[0] - first[0], last[1] - first[1]);
+          const w = Math.min(1, (best - thr) / (1 - thr));
+          out.push({ x: mid[0] + 170, y: mid[1] + 170, r: Math.max(12, Math.min(36, 10 + span * 0.3)), a: w * w * (3 - 2 * w), back: sign < 0 });
+        }
+      }
+    };
+    runs(1, 0.8);
+    runs(-1, 0.86);
+    return out;
+  }
+
+  geo(kind, m) {
+    const key = m.toFixed(3);
+    if (this.geoKey === key) return this.geoCache;
+    const at = (d) => this.pstr(this.morphed(d, m));
+    const P0 = at(0), P1 = at(2.6), P2 = at(14), P3 = at(15.5), Pc = at(18), Pw = at(22);
+    this.geoCache = {
+      outer: "path('" + P0 + "')",
+      bandOuter: "path(evenodd, '" + P0 + ' ' + P1 + "')",
+      bandInner: "path(evenodd, '" + P1 + ' ' + P2 + "')",
+      bandLine: "path(evenodd, '" + P2 + ' ' + P3 + "')",
+      bandWide: "path(evenodd, '" + P1 + ' ' + Pw + "')",
+      inner: "path('" + P1 + "')",
+      core: "path('" + Pc + "')"
+    };
+    this.geoKey = key;
+    return this.geoCache;
+  }
+
+  fmtDist(d) {
+    if (d < 1000) return (d < 100 ? Math.round(d) : Math.round(d / 10) * 10) + ' M';
+    if (d < 100000) return (d / 1000).toFixed(1) + ' KM';
+    return String(Math.round(d / 1000)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' KM';
+  }
+
+  cardinal(b) {
+    const n = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+    return n[Math.round((((b % 360) + 360) % 360) / 45) % 8];
+  }
+
+  componentDidMount() {
+    this.ensure();
+    this.last = performance.now();
+    const loop = (now) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - this.last) / 1000));
+      this.last = now;
+      this.step(dt);
+      this.setState({ f: ((this.state && this.state.f) || 0) + 1 });
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+
+  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+
+  componentDidUpdate(prev) {
+    if (prev && prev.scenario !== this.props.scenario) this.resetSim();
+  }
+
+  renderVals() {
+    this.ensure();
+    const s = this.sim, P = this.params(), C = this.pal(P.palette);
+    const fill = this.clamp(s.fill.x, 0, 1);
+    const sb = this.clamp(s.search.x, 0, 1);
+    const pulse = 0.5 - 0.5 * Math.cos(2 * Math.PI * s.t / 2.8);
+    const m = this.clamp(s.morph.x, 0, 1);
+    const p = this.clamp(s.sheet.x, 0, 1);
+    const deg = s.needle.x;
+    const lightDeg = (135 - deg).toFixed(2);
+    const th = deg * Math.PI / 180, Sx = -58, Sy = -76;
+    const lx = 170 + Sx * Math.cos(th) + Sy * Math.sin(th), ly = 170 - Sx * Math.sin(th) + Sy * Math.cos(th);
+    const G = this.geo(P.arrow, m);
+    const sheen = (20 - s.Hf * 0.3).toFixed(2), sheen2 = (-10 - s.Hf * 0.3).toFixed(2);
+    const L = 2 * Math.PI * 140;
+    const cc = C.caustic.map((v, i) => Math.round(v + ([241, 217, 138][i] - v) * fill));
+
+    let line1, line2, line2b = '', l1Weight = 500;
+    if (s.searching) { line1 = 'Finding ' + s.target.q; line2 = 'LOCATING'; l1Weight = 300; }
+    else if (s.arrived) { line1 = s.target.name; line2 = 'YOU’RE HERE'; }
+    else { line1 = s.target.name; line2 = this.fmtDist(s.target.d); line2b = this.cardinal(s.target.B); }
+
+    const sx = 318 * (1 - p), sy = 20 * (1 - p);
+    const presets = [['Ice cream', 'ice cream'], ['Sephora', 'sephora'], ['Metro', 'metro']];
+    const cOp = this.clamp((p - 0.35) / 0.65, 0, 1);
+
+    return {
+      groundBg: C.groundBg, ground: C.ground, ink: C.ink, muted: C.muted, ph: C.ph, caret: C.caret,
+      bezelBg: C.bezel(sheen), bezelShadow: C.bezelShadow, grooveShadow: C.grooveShadow,
+      faceBg: C.face(sheen2), faceShadow: C.faceShadow,
+      indexBg: C.indexBg,
+      indexShadow: 'inset 0 1px 1px rgba(0,0,0,0.25), 0 1px 1px rgba(0,0,0,0.45), 0 0 ' + (10 * fill).toFixed(1) + 'px rgba(241,217,138,' + fill.toFixed(3) + ')',
+      dialScale: (1 + s.ring.x).toFixed(4),
+      breath: (sb * (0.12 + 0.6 * pulse)).toFixed(3),
+      dash: ((L / 2) * fill).toFixed(2) + ' ' + L.toFixed(2),
+      dashOpacity: fill > 0.01 ? 1 : 0,
+      deg: deg.toFixed(3),
+      clipOuter: G.outer, clipCore: G.core, clipIn: G.inner, clipBandInner: G.bandInner, clipBandLine: G.bandLine, clipBandWide: G.bandWide, clipBandOuter: G.bandOuter,
+      shadowColor: C.shadowColor, shadowOpacity: C.shadowOpacity,
+      causticColor: 'rgb(' + cc.join(',') + ')', causticOpacity: (C.causticBase + 0.4 * fill).toFixed(3),
+      backdrop: C.backdrop, glassBg: C.glass(lightDeg),
+      glowBg: 'linear-gradient(' + lightDeg + 'deg, rgba(246,227,161,0.6) 20%, rgba(212,175,55,0.34) 58%, rgba(160,120,30,0.42) 86%)',
+      glowOpacity: (0.85 * fill).toFixed(3),
+      sheenBg: 'radial-gradient(circle at ' + lx.toFixed(1) + 'px ' + ly.toFixed(1) + 'px, rgba(255,255,255,0.32) 0, rgba(255,255,255,0.08) 38px, rgba(255,255,255,0) 92px)',
+      innerRimBg: C.iris
+        ? 'linear-gradient(' + lightDeg + 'deg, rgba(255,255,255,0.5) 4%, rgba(255,255,255,0.2) 22%, rgba(255,255,255,0.04) 44%, rgba(255,255,255,0.02) 62%, rgba(255,255,255,0.16) 82%, rgba(255,255,255,0.34) 98%)'
+        : C.innerRim(lightDeg),
+      glintBg: (() => {
+        const g = this.glints(m, deg);
+        if (!g.length) return 'none';
+        return g.map((q) => {
+          const a = q.a * (q.back ? 0.45 : 1);
+          return 'radial-gradient(circle at ' + q.x.toFixed(1) + 'px ' + q.y.toFixed(1) + 'px, rgba(255,255,255,' + a.toFixed(3) + ') 0, rgba(255,255,255,' + (a * 0.85).toFixed(3) + ') ' + (q.r * 0.12).toFixed(1) + 'px, rgba(255,255,255,' + (a * 0.22).toFixed(3) + ') ' + (q.r * 0.32).toFixed(1) + 'px, rgba(255,255,255,0) ' + q.r.toFixed(1) + 'px)';
+        }).join(', ');
+      })(),
+      coreGlowBg: 'radial-gradient(circle at 170px 178px, rgba(255,248,220,1) 0, rgba(255,232,160,0.9) 16px, rgba(241,217,138,0.6) 38px, rgba(212,175,55,0.22) 72px, rgba(212,175,55,0) 104px)',
+      coreGlowOp: (fill * (0.92 + 0.08 * Math.sin(s.t * 3))).toFixed(3),
+      bloomOp: (0.75 * fill).toFixed(3),
+      lineBg: 'linear-gradient(' + lightDeg + 'deg, rgba(255,255,255,0.12) 10%, rgba(255,255,255,0.04) 45%, rgba(255,255,255,0.55) 92%)',
+      wallBg: 'linear-gradient(' + lightDeg + 'deg, rgba(232,227,216,0.3) 4%, rgba(10,9,9,0.94) 30%, rgba(10,9,9,0.94) 72%, rgba(232,227,216,0.22) 98%)',
+      wallBg2: 'linear-gradient(' + lightDeg + 'deg, rgba(232,227,216,0.4) 4%, rgba(22,20,19,0.9) 30%, rgba(22,20,19,0.9) 72%, rgba(232,227,216,0.3) 98%)',
+      wallOpacity: C.iris ? (0.95 - 0.35 * m).toFixed(3) : 0,
+      rimBg: C.iris
+        ? 'linear-gradient(' + lightDeg + 'deg, rgba(255,255,255,1) 12%, rgba(255,255,255,0.8) 30%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0.32) 70%, rgba(255,255,255,0.75) 94%)'
+        : 'linear-gradient(' + lightDeg + 'deg, rgba(255,255,255,0.95) 20%, rgba(255,255,255,0.45) 36%, rgba(255,255,255,0.08) 56%, rgba(255,255,255,0.04) 70%, rgba(255,255,255,0.4) 86%)',
+      pinOpacity: (1 - m).toFixed(3),
+      ...((this.props && this.props.font) === 'Comic CAT'
+        ? { dFam: "'Comic CAT', 'Heming', sans-serif", dW1: 400, dS1: 30, dT1: '0.02em', dSY: 16, dTY: '0.12em', dWT: 400, dTT: '0.01em', dWP: 400, dSP: 24, dTP: '0.02em', dSB: 19, dTB: '0.03em' }
+        : { dFam: "'Heming', ui-monospace, monospace", dW1: l1Weight, dS1: 28, dT1: '-0.02em', dSY: 11, dTY: '0.24em', dWT: 300, dTT: '-0.03em', dWP: 500, dSP: 22, dTP: '-0.02em', dSB: 16, dTB: '0' }),
+      l1Weight: l1Weight, l1Op: s.searching ? 0.72 : 1, line1: line1, line2: line2, line2b: line2b, hasSep: line2b !== '',
+      mainScale: (1 - 0.05 * p).toFixed(4), mainOpacity: (1 - 0.85 * p).toFixed(3),
+      cursor: this.drag ? 'grabbing' : 'grab',
+      sx: sx.toFixed(2), sy: sy.toFixed(2),
+      sw: (48 + 342 * p).toFixed(2), sh: (48 + 796 * p).toFixed(2), sr: (24 + 16 * p).toFixed(2),
+      fillOpacity: this.clamp(p * 4, 0, 1).toFixed(3),
+      sheetEdge: p > 0.002 && p < 0.998 ? '0 24px 60px rgba(0,0,0,' + (0.6 * Math.sin(Math.PI * p)).toFixed(3) + '), inset 0 0 0 1px rgba(232,227,216,' + (0.14 * Math.sin(Math.PI * p)).toFixed(3) + ')' : 'none',
+      knobBg: C.knobBg, knobInset: C.knobInset, knobDrop: C.knobDrop, knobSmall: C.knobSmall,
+      knobOpacity: this.clamp(1 - p * 2.5, 0, 1).toFixed(3),
+      glyphFill: C.glyphFill, glyphStroke: C.glyphStroke,
+      glyphOpacity: this.clamp(1 - p * 5, 0, 1).toFixed(3),
+      btnPE: this.ui.open ? 'none' : 'auto',
+      cx: (-sx).toFixed(2), cy: (-sy).toFixed(2),
+      contentOpacity: cOp.toFixed(3), contentShift: ((1 - cOp) * 14).toFixed(2),
+      contentPE: this.ui.open ? 'auto' : 'none',
+      plateBg: C.plateBg, plateShadow: C.plateShadow, wellBg: C.wellBg, wellShadow: C.wellShadow,
+      down: this.h.down, move: this.h.move, up: this.h.up,
+      open: this.h.open, close: this.h.close, pickPole: this.h.pickPole,
+      poleActive: s.target.kind === 'pole', poleIdle: s.target.kind !== 'pole',
+      showPh: this.ui.query.length === 0, query: this.ui.query,
+      onQuery: this.h.onQuery, onKey: this.h.onKey, submit: this.h.submit,
+      recentItems: this.ui.recents.map((r) => ({ label: r, bg: C.chipBg, shadow: C.chipShadow, ink: C.ink, pick: () => this.pick(r) })),
+      presetItems: presets.map((x) => ({ label: x[0], bg: C.presetBg, shadow: C.presetShadow, ink: C.presetInk, pick: () => this.pick(x[1]) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Yonder states</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:'Heming';src:url('/_blob/5d43eac0edfccb2369b7b7fd2c5bc65f') format('truetype');font-weight:300 700;font-style:normal;font-display:block;unicode-range:U+0000-00A8,U+00AA-00AF,U+00B1-00B6,U+00B8-2021,U+2023-FFFF}
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1824px; height: 1088px; display: flex; flex-direction: column; font-family: 'Heming', ui-monospace, monospace">
+
+  <div style="height: 1088px; box-sizing: border-box; padding: 48px; background: #160406; color: #E8E3D8; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; height: 44px">
+      <div style="font-size: 40px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.1">Bordeaux — every state</div>
+      <div style="font-size: 13px; color: #A3958C">Oxblood ground · gold bezel · gunmetal face · thick smoked glass head · soft gold neon when aligned</div>
+    </div>
+    <div style="display: flex; gap: 56px">
+      <div style="width: 390px; display: flex; flex-direction: column; gap: 16px">
+        <div style="height: 64px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 18px; font-weight: 500">01 Pointing</div><div style="font-size: 12px; line-height: 1.5; color: #A3958C">The thick glass head springs toward the target under a fixed light.</div></div>
+        <dc-import name="Main" scenario="Pointing" palette="Bordeaux" hint-size="390px,844px"></dc-import>
+      </div>
+      <div style="width: 390px; display: flex; flex-direction: column; gap: 16px">
+        <div style="height: 64px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 18px; font-weight: 500">02 Aligned</div><div style="font-size: 12px; line-height: 1.5; color: #A3958C">Within 7° a soft gold neon runs round the groove and the glass glows. One tick.</div></div>
+        <dc-import name="Main" scenario="Aligned" palette="Bordeaux" hint-size="390px,844px"></dc-import>
+      </div>
+      <div style="width: 390px; display: flex; flex-direction: column; gap: 16px">
+        <div style="height: 64px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 18px; font-weight: 500">03 Searching</div><div style="font-size: 12px; line-height: 1.5; color: #A3958C">Finding the nearest: the arrow holds north and a soft ivory neon breathes in the groove.</div></div>
+        <dc-import name="Main" scenario="Searching" palette="Bordeaux" hint-size="390px,844px"></dc-import>
+      </div>
+      <div style="width: 390px; display: flex; flex-direction: column; gap: 16px">
+        <div style="height: 64px; display: flex; flex-direction: column; gap: 8px"><div style="font-size: 18px; font-weight: 500">04 Arrived</div><div style="font-size: 12px; line-height: 1.5; color: #A3958C">Within 20 m the arrow melts into a smoked glass bead.</div></div>
+        <dc-import name="Main" scenario="Arrived" palette="Bordeaux" hint-size="390px,844px"></dc-import>
+      </div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1824,"height":1088}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props || {};
+    return {};
+  }
+}
+</script>
+</body>
+</html>
