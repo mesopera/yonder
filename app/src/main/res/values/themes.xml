@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Yonder" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/oxblood</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+    <!-- The glass arrowhead on oxblood; the first frame picks it up pointing up and turns it to the heading. -->
+    <style name="Theme.Yonder.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/oxblood</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/splash_arrow</item>
+        <item name="postSplashScreenTheme">@style/Theme.Yonder</item>
+    </style>
+</resources>

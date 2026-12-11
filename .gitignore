@@ -1,0 +1,18 @@
+# Gradle / Android
+.gradle/
+build/
+local.properties
+.kotlin/
+*.iml
+.idea/
+captures/
+.cxx/
+*.apk
+*.aab
+
+# Roborazzi working output (goldens live in app/src/test/screenshots and ARE committed)
+app/build/outputs/roborazzi/
+
+# Not for the public repo
+3d-glass-arrow-icons-set-*.png
+Heming Variable.zip
